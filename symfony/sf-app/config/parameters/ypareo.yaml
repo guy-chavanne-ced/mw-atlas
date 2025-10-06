@@ -1,0 +1,4 @@
+parameters:
+  ypareo.api.url: '%env(resolve:YPAREO_API_URL)%'
+  ypareo.api.requester.path: '/index.php/r/v1/sql/requeteur'
+  ypareo.api.token: '%env(resolve:YPAREO_API_TOKEN)%'

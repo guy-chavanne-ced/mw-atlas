@@ -1,0 +1,46 @@
+
+trigger:
+  - recette
+
+resources:
+  - repo: self
+
+variables:
+  # Container registry service connection established during pipeline creation
+  dockerRegistryServiceConnection: 'svcd1'
+  imageRepository: 'middlewarehp'
+  containerRegistry: 'acrrcddevhyperplanningmiddleware.azurecr.io'
+  dockerfilePath: '$(Build.SourcesDirectory)/recette.Dockerfile'
+  tag: '$(Build.BuildId)'
+  azureSubscription: 'Abonnement Azure 1(a22aa162-00cf-4d74-90dd-421f1b03b3ce)'
+  appName: 'appservice-rcd-dev-hyperplanning-middleware-appservice'
+
+  # Agent VM image name
+  vmImageName: 'ubuntu-latest'
+
+stages:
+  - stage: Build
+    displayName: Build and push stage
+    jobs:
+      - job: Build
+        displayName: Build
+        pool:
+          vmImage: $(vmImageName)
+        steps:
+          - task: Docker@2
+            displayName: Build and push an image to container registry
+            inputs:
+              command: buildAndPush
+              repository: $(imageRepository)
+              dockerfile: $(dockerfilePath)
+              containerRegistry: $(dockerRegistryServiceConnection)
+              tags: |
+                $(tag)
+
+              ## Deploy to Web App for Containers
+          - task: AzureWebAppContainer@1
+            displayName: 'Azure Web App on Container Deploy'
+            inputs:
+              azureSubscription: $(azureSubscription)
+              appName: $(appName)
+              containers: $(containerRegistry)/$(imageRepository):$(tag)

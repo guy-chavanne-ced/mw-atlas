@@ -1,0 +1,18 @@
+services:
+  _defaults:
+    autowire: true # Automatically injects dependencies in your services.
+    autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+  App\Service\Ypareo\YpareoRequester:
+    arguments:
+      $ypareoApiUrl: '%ypareo.api.url%'
+      $requesterPath: '%ypareo.api.requester.path%'
+      $ypareoApiToken: '%ypareo.api.token%'
+      $verifyPeer: false
+      $verifyHost: false
+
+  App\Security\CustomOktaJWTAuthenticator:
+    arguments:
+      $oktaDomain: '%env(OKTA_DOMAIN)%'
+      $verifyPeer: false
+      $verifyHost: false

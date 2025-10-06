@@ -1,0 +1,74 @@
+framework:
+    workflows:
+        !php/const App\Enum\RoleEnum::ADMINISTTRATIVE_MANAGER:
+            type: 'state_machine'
+            audit_trail: true
+            marking_store:
+                type: 'method'
+                property: 'paymentExportStatusCode'
+            supports:
+                - App\Entity\PaymentExport
+            initial_marking: !php/const App\Enum\Workflow\ExportStatusEnum::IN_QUALIFYING_PROCESS
+            places:
+                - !php/const App\Enum\Workflow\Payment\ExportStatusEnum::IN_QUALIFYING_PROCESS
+                - !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+            transitions:
+                !php/const App\Enum\Workflow\Payment\WorkflowTransitionEnum::SEND_TO_PAYROLL:
+                    from: !php/const App\Enum\Workflow\Payment\ExportStatusEnum::IN_QUALIFYING_PROCESS
+                    to: !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+
+        !php/const App\Enum\RoleEnum::ADMINISTRATIVE_DEPARTMENT_MANAGER:
+            type: 'state_machine'
+            audit_trail: true
+            marking_store:
+                type: 'method'
+                property: 'paymentExportStatusCode'
+            supports:
+                - App\Entity\PaymentExport
+            initial_marking:
+                - !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+            places:
+                - !php/const App\Enum\Workflow\Payment\ExportStatusEnum::IN_QUALIFYING_PROCESS
+                - !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+            transitions:
+                !php/const App\Enum\Workflow\Payment\WorkflowTransitionEnum::CANCEL_ALL_SHIPMENTS:
+                    from: !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+                    to: !php/const App\Enum\Workflow\Payment\ExportStatusEnum::IN_QUALIFYING_PROCESS
+
+        !php/const App\Enum\RoleEnum::ADMINISTRATIVE_DIRECTOR:
+            type: 'state_machine'
+            audit_trail: true
+            marking_store:
+                type: 'method'
+                property: 'paymentExportStatusCode'
+            supports:
+                - App\Entity\PaymentExport
+            initial_marking:
+                - !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+            places:
+                - !php/const App\Enum\Workflow\Payment\ExportStatusEnum::IN_QUALIFYING_PROCESS
+                - !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+            transitions:
+                !php/const App\Enum\Workflow\Payment\WorkflowTransitionEnum::CANCEL_ALL_SHIPMENTS:
+                    from: !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+                    to: !php/const App\Enum\Workflow\Payment\ExportStatusEnum::IN_QUALIFYING_PROCESS
+
+        !php/const App\Enum\RoleEnum::PROJECT_MANAGER:
+            type: 'state_machine'
+            audit_trail: true
+            marking_store:
+                type: 'method'
+                property: 'paymentExportStatusCode'
+            supports:
+                - App\Entity\PaymentExport
+            initial_marking: !php/const App\Enum\Workflow\ExportStatusEnum::IN_QUALIFYING_PROCESS
+            places:
+                - !php/const App\Enum\Workflow\Payment\ExportStatusEnum::IN_QUALIFYING_PROCESS
+                - !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+            transitions:
+                !php/const App\Enum\Workflow\Payment\WorkflowTransitionEnum::SEND_TO_PAYROLL:
+                    from: !php/const App\Enum\Workflow\Payment\ExportStatusEnum::IN_QUALIFYING_PROCESS
+                    to: !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+                !php/const App\Enum\Workflow\Payment\WorkflowTransitionEnum::CANCEL_ALL_SHIPMENTS:
+                    from: !php/const App\Enum\Workflow\Payment\ExportStatusEnum::WAITING_FOR_PROCESSING_BY_PAYROLL
+                    to: !php/const App\Enum\Workflow\Payment\ExportStatusEnum::IN_QUALIFYING_PROCESS

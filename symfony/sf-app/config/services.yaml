@@ -1,0 +1,323 @@
+imports:
+  - { resource: 'parameters/*.yaml' }
+services:
+  Symfony\Component\Security\Core\User\UserProviderInterface: '@security.user.provider.concrete.users'
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  App\:
+    resource: "../src/"
+    exclude:
+      - "../src/DependencyInjection/"
+      - "../src/Entity/"
+      - "../src/Kernel.php"
+
+  App\Controller\:
+    resource: '../src/Controller/'
+    tags: [ 'controller.service_arguments' ]
+
+  App\Service\ActiveDirectory:
+    bind:
+      $ldapServiceDn: 'DC=comdev,DC=groupe,DC=loc'
+
+  Symfony\Component\Ldap\Ldap:
+    arguments: [ '@Symfony\Component\Ldap\Adapter\ExtLdap\Adapter' ]
+    tags: [ 'ldap' ]
+  Symfony\Component\Ldap\Adapter\ExtLdap\Adapter:
+    arguments:
+      - host: '%env(AD_ACCOUNT_SERVER_ADMIN)%'
+        port: 389
+        options:
+          protocol_version: 3
+          referrals: false
+
+  App\EventListener\ExceptionListener:
+    arguments:
+      $appEnv: '%env(APP_ENV)%'
+      $appYear: '%env(APP_YEAR)%'
+    tags:
+      - { name: kernel.event_listener, event: kernel.exception, method: onKernelException }
+      - { name: kernel.event_listener, event: console.error, method: onConsoleError }
+      - { name: kernel.event_listener, event: console.exception, method: onConsoleException }
+      - { name: kernel.event_listener, event: App\Event\ImportErrorEvent, method: onImportErrorEvent }
+
+  App\Command\ComputeFile\DeleteCourseCommand:
+    arguments:
+      $path: '%env(COMPUTE_FILE_ENTRY)%'
+
+  App\Command\ComputeFile\ResendIgorCommand:
+    arguments:
+      $path: '%env(COMPUTE_FILE_ENTRY)%'
+
+  App\Service\AssignContractService:
+    arguments:
+      $courseType: '%coordinators.courseType%'
+
+  App\Service\CsvService:
+    arguments:
+      $fullPaths: '%csv.files.names%'
+      $mappings: '%csv.mapping%'
+
+  App\Service\Learning360\Handler\:
+    resource: '../src/Service/Learning360/Handler/*'
+    tags: [ 'l360.synchronization.handler' ]
+    autowire: true
+    autoconfigure: true
+
+  App\Service\Learning360\Handler\GenericUserHandler:
+    arguments:
+      $userService: '@App\Service\Learning360\UserService'
+      $groupSynchronizer: '@App\Service\Learning360\Group\GroupSynchronizer'
+      $groupPersister: '@App\Service\Learning360\Group\GroupMappingPersister'
+      $groupFactory: '@App\Factory\Learning360\GroupFactory'
+      $groupService: '@App\Service\Learning360\Group\GroupService'
+      $simulationMode: '%env(bool:THREE_SIXTY_LEARNING_SIMULATION_MODE)%'
+    tags: [ 'l360.synchronization.handler' ]
+
+  App\Service\Learning360\Handler\SchoolHandler:
+    arguments:
+      $simulationMode: '%env(bool:THREE_SIXTY_LEARNING_SIMULATION_MODE)%'
+    tags: [ 'l360.synchronization.handler' ]
+
+  App\Service\Learning360\SynchronizationService:
+    arguments:
+      $handlers: !tagged_iterator 'l360.synchronization.handler'
+      $simulationMode: '%env(bool:THREE_SIXTY_LEARNING_SIMULATION_MODE)%'
+
+  App\Service\Learning360\ApiClient:
+    arguments:
+      $url: '%env(THREE_SIXTY_LEARNING_URL)%'
+      $apiKey: '%env(THREE_SIXTY_LEARNING_API_KEY)%'
+      $companyId: '%env(THREE_SIXTY_LEARNING_COMPANY_ID)%'
+      $simulationMode: '%env(bool:THREE_SIXTY_LEARNING_SIMULATION_MODE)%'
+
+  App\Service\Learning360\ApiLogger:
+    arguments:
+      $logPath: '%kernel.project_dir%/var/log/learning360_errors.log'
+
+  App\Service\Learning360\CsvLogger:
+    arguments:
+      $file: '%kernel.project_dir%/var/log/learning360_simulation.csv'
+
+  App\Service\Learning360\Api360LearningService:
+    arguments:
+      $customsFields: '%learning360.customsFields%'
+      $root: '%learning360.root%'
+      $rootTeacher: '%learning360.rootTeacher%'
+      $baseUrl: '%learning360.baseUrl%'
+      $connection: '%learning360.connection%'
+
+  App\Service\Hyperplanning\HpCourseService:
+    arguments:
+      $codesSizes: '%codesSizes%'
+      $logPath: '%env(APP_FILEFOLDER_LOG)%'
+      $appEnv: '%env(APP_ENV)%'
+      $appYear: '%env(APP_YEAR)%'
+
+  Psr\Log\LoggerInterface: '@monolog.logger'
+
+  App\Service\Hyperplanning\HpSoapService:
+    arguments:
+      $logger: '@Psr\Log\LoggerInterface'
+
+  App\Service\Igor\IgorCourseService:
+    arguments:
+      $url: '%env(IGOR_API_COURS_URL)%'
+      $token: '%env(IGOR_API_COURS_TOKEN)%'
+
+  App\Command\ManageMw\SendStartupEmailCommand:
+    arguments:
+      $appEnv: '%env(APP_ENV)%'
+      $appYear: '%env(APP_YEAR)%'
+
+  App\Command\SyncMwAndHp\TeacherSyncCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\ManageMw\Rec\CorrectTeacherUid:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\ManageMw\Rec\CorrectPromotionUid:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\ManageMw\Rec\CorrectTdUid:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\CompanySyncCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\TutorSyncCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\ApprenticeshipSyncCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\StudentSyncCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\RegistrationSyncCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\RemoveAllRegistrationsCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\PromotionSyncCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\TdSyncCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\ClassroomSyncCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\ClassroomCategorySyncCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\GetCoursesHpCommand:
+    arguments:
+      $hpParameters: '%hp_parameters%'
+
+  App\Command\SyncMwAndHp\ForceSyncCommand:
+    arguments:
+      $hp_families: '%hp_families%'
+
+  App\Command\SyncMwAndHp\ClearFamilyLabelsCommand:
+    arguments:
+      $hp_families: '%hp_families%'
+
+  App\Service\Hyperplanning\HpClassroomService:
+    arguments:
+      $hp_families: '%hp_families%'
+
+  App\Service\Hyperplanning\HpPromotionsService:
+    arguments:
+      $hp_families: '%hp_families%'
+
+  App\Service\Hyperplanning\HpStudentService:
+    arguments:
+      $hp_families: '%hp_families%'
+
+  App\Service\Hyperplanning\HpCompanyService:
+    arguments:
+      $hp_families: '%hp_families%'
+
+  App\Service\Hyperplanning\HpTutorService:
+    arguments:
+      $hp_families: '%hp_families%'
+
+  App\Service\Hyperplanning\HpApprenticeshipService:
+    arguments:
+      $hp_families: '%hp_families%'
+
+  App\Service\Hyperplanning\HpTdService:
+    arguments:
+      $hp_families: '%hp_families%'
+
+  App\Service\Hyperplanning\HpTeacherService:
+    arguments:
+      $hp_families: '%hp_families%'
+
+  App\Service\YearService:
+    arguments:
+      $yearString: '%env(APP_YEAR)%'
+
+  App\Service\MailerService:
+    arguments:
+      $env: '%env(APP_ENV)%'
+
+  App\Security\CustomOktaAuthenticator:
+    arguments:
+      $oktaIntrospectUrl: '%env(OKTA_INTROSPECT_URL)%'
+      $clientId: '%env(OKTA_CLIENTID)%'
+      $clientSecret: '%env(OKTA_CLIENT_SECRET)%'
+
+  App\Service\Graph\Meeting\Api\CreateMeetingApi:
+    arguments:
+      $loginUrl: '%env(GRAPH_LOGIN_URL)%'
+      $loginUri: '%env(GRAPH_LOGIN_URI)%'
+      $tenantId: '%env(GRAPH_TENANT_ID)%'
+      $url: '%env(GRAPH_URL)%'
+      $userId: '%env(GRAPH_USER_ID)%'
+      $clientId: '%env(GRAPH_CLIENT_ID)%'
+      $clientSecret: '%env(GRAPH_CLIENT_SECRET)%'
+
+  App\Service\Graph\Meeting\Api\DeleteMeetingApi:
+    arguments:
+      $loginUrl: '%env(GRAPH_LOGIN_URL)%'
+      $loginUri: '%env(GRAPH_LOGIN_URI)%'
+      $tenantId: '%env(GRAPH_TENANT_ID)%'
+      $url: '%env(GRAPH_URL)%'
+      $userId: '%env(GRAPH_USER_ID)%'
+      $clientId: '%env(GRAPH_CLIENT_ID)%'
+      $clientSecret: '%env(GRAPH_CLIENT_SECRET)%'
+
+  App\Command\Teams\CreateMeetingCommand:
+    arguments:
+      $teamsMeetingDays: '%teams_meeting_days%'
+
+  App\Command\Teams\HyperPlanning\CreateOrUpdateTeamsLinkCommand:
+    arguments:
+      $teamsMeetingDays: '%teams_meeting_days%'
+
+  App\Service\Ypareo\YpareoRequester:
+    arguments:
+      $ypareoApiUrl: '%ypareo.api.url%'
+      $requesterPath: '%ypareo.api.requester.path%'
+      $ypareoApiToken: '%ypareo.api.token%'
+
+  App\Logger\Processor\ExtraProcessor:
+    tags:
+      - { name: 'monolog.processor', channel: 'db_monolog' }
+
+  App\Csv\CsvFile\TrainingCatalogCsvFile:
+    arguments:
+      $trainingCatalogLevels: '%training_catalog_levels%'
+
+  App\Csv\Validator\TrainingCatalogValidator:
+    arguments:
+      $trainingCatalogLevels: '%training_catalog_levels%'
+
+  App\Service\Hyperplanning\HpParameters:
+    calls:
+      - [ setParameters, [ '%hp_parameters%' ] ]
+
+  App\Teacher\Payment\Provider\CourseProvider:
+    tags: [ 'app.payment_item.provider' ]
+
+  App\Teacher\Payment\Provider\ComplementaryActivityProvider:
+    tags: [ 'app.payment_item.provider' ]
+
+  App\Teacher\Payment\Provider\PaymentDataProvider:
+    arguments:
+      $providers: !tagged_iterator 'app.payment_item.provider'
+
+  App\Teacher\Payment\Updater\PaymentItemComplementaryActivityUpdater:
+    tags: [ 'app.payment_item.updater' ]
+
+  App\Teacher\Payment\Updater\PaymentItemCourseUpdater:
+    tags: [ 'app.payment_item.updater' ]
+
+  App\Teacher\Payment\Updater\PaymentItemUpdater:
+    arguments:
+      $updaters: !tagged_iterator 'app.payment_item.updater'
+
+  App\Security\CustomOktaJWTAuthenticator:
+    arguments:
+      $oktaDomain: '%env(OKTA_DOMAIN)%'
+
+parameters:
+  root_teacher: '%env(THREE_SIXTY_LEARNING_ROOT_TEACHER)%'

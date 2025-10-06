@@ -1,0 +1,9 @@
+parameters:
+  hp_parameters:
+    2526:
+      HP_HOST: '%env(resolve:HP_HOST_2526)%'
+      HP_WSDL: '%env(HP_WSDL_2526)%'
+      HP_LOGIN: '%env(HP_LOGIN_2526)%'
+      HP_PWD: '%env(HP_PWD_2526)%'
+      HP_COURSE: 'api/v1/cours'
+  teams_meeting_days: 4

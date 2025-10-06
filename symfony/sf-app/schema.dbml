@@ -1,0 +1,313 @@
+Table CONTRAT_MISSION {
+  CODE_CONTRAT_MISSION int
+  CODE_SITE int
+  CODE_OBSERVATION int [note: "nullable"]
+  CODE_PERSONNEL int
+  CODE_AGENCE int [note: "nullable"]
+  CODE_STE_FACTURATION int [note: "nullable"]
+  CODE_TYPE_MISSION int
+  DATE_DEB datetime
+  DATE_FIN datetime
+  ETAT_EDITION int [note: "nullable"]
+  IS_AVENANT int
+  NUMERO_ORDRE varchar [note: "nullable"]
+  NBH_PREVU float [note: "nullable"]
+  NBJ_PREVU float [note: "nullable"]
+  TAUX_TVA float [note: "nullable"]
+  DATE_EXTRACTION datetime [note: "nullable"]
+  IS_SIGNE int
+  DATE_SIGNATURE datetime [note: "nullable"]
+  DATE_EDITION datetime [note: "nullable"]
+  NUMERO_AVENANT int
+}
+
+Table CONTRAT_MISSION_DETAIL {
+  CODE_CONTRAT_MISSION_DETAIL int
+  CODE_TAUX_INTERVENTION int [note: "nullable"]
+  CODE_TYPE_MATIERE int [note: "nullable"]
+  CODE_INSCRIPTION int [note: "nullable"]
+  CODE_GROUPE int [note: "nullable"]
+  CODE_CONTRAT_MISSION int
+  CODE_TYPE_COURS int [note: "nullable"]
+  NOMENCL_NIVEAU int [note: "nullable"]
+  CODE_MATIERE int [note: "nullable"]
+  PRIX float
+  COEFFICIENT_CHARGE float
+  NBMN_EDITE int
+  IS_HEURE int
+  NBMN_EDITE_PRECEDENT int
+  NBMN_EDITE_COEF int
+  NBMN_EDITE_COEF_PRECEDENT int
+  NBMN_PREVU int [note: "nullable"]
+  TYPE_MISSION_DETAIL int
+  MONTANT float [note: "nullable"]
+}
+
+Table COURS {
+  CODE_COURS int
+  CODE_GROUPE_EDT int
+  CODE_TYPE_COURS int [note: "nullable"]
+  CODE_MATIERE int
+  NOM_COURS varchar
+  ABREGE_COURS varchar [note: "nullable"]
+  COEF_GROUPE float
+  COEF_PROF float
+  NB_PROF_REQUIS int
+  NB_RESSOURCE_REQUISE int
+  NBMN_ANNEE float
+  NB_SEM_PLANIF int
+  SOUHAIT_NB_SEQ_SEM int [note: "nullable"]
+  SOUHAIT_DUREE int [note: "nullable"]
+  ECART_MAX int [note: "nullable"]
+  ECART_MIN int [note: "nullable"]
+  IS_DISTANCE int
+}
+
+Table EXTRACTION_SEANCE {
+  CODE_EXTRACTION_SEANCE int
+  CODE_STE_FACTURATION int [note: "nullable"]
+  CODE_PERSONNEL int
+  CODE_AGENCE int [note: "nullable"]
+  DATE_DEB_EXTRACT datetime
+  DATE_FIN_EXTRACT datetime
+  REGULARISATION_A int
+  TYPE_SEANCE_EXTRACT int
+  IS_VISA_EXTRACT int
+  DATE_EXTRAIT_AU datetime
+  DATE_VALIDATION_AU datetime [note: "nullable"]
+  DATE_ENVOI_INTERFACE datetime [note: "nullable"]
+  ETAT_EXTRACTION int
+  CODE_UTILISATEUR_EXTRACT int
+  CODE_MATIERE_EXTRAIT int [note: "nullable"]
+  CODE_UTILISATEUR_ENVOI_INTERFACE int [note: "nullable"]
+  CODE_SEANCE_EXTRAIT int [note: "nullable"]
+  CODE_FES_EXTRAIT int [note: "nullable"]
+  DATE_SEANCE datetime
+  MINUTE_DEB int
+  MINUTE_FIN int
+  GROUPE varchar [note: "nullable"]
+  PRIX_HORAIRE float
+  COEFFICIENT_CHARGE float
+  DUREE float
+  DATE_FACTURE datetime [note: "nullable"]
+  LIBELLE1_FACTURE varchar [note: "nullable"]
+  LIBELLE2_FACTURE varchar [note: "nullable"]
+  COMMENTAIRE varchar [note: "nullable"]
+  NOMENCL_TYPE_MISSION int [note: "nullable"]
+  CODE_CMD_EXTRAIT int [note: "nullable"]
+  NUMERO_FACTURE varchar [note: "nullable"]
+  NOM_PRENOM_APPRENANT varchar [note: "nullable"]
+}
+
+Table FORM_ENSEIGNE_SEANCE {
+  CODE_FORM_ENSEIGNE_SEANCE int
+  CODE_CONTRAT_MISSION_DETAIL int [note: "nullable"]
+  CODE_PERSONNEL int
+  CODE_SEANCE int
+  PRIX_HORAIRE float [note: "nullable"]
+  COEFFICIENT_CHARGE float [note: "nullable"]
+  CODE_MATIERE_FORMATEUR int [note: "nullable"]
+  TYPE_MOUVEMENT int [note: "nullable"]
+}
+
+Table GROUPE {
+  CODE_GROUPE int
+  CODE_MODE_EVAL_FORMATION int [note: "nullable"]
+  NOMENCL_SPECIALITE_FORMATION int [note: "nullable"]
+  CODE_TYPE_COURS int [note: "nullable"]
+  CODE_SITE int
+  CODE_PERSONNEL int [note: "nullable"]
+  CODE_OBSERVATION int [note: "nullable"]
+  CODE_OBSERVATION_EVAL_GROUPE int [note: "nullable"]
+  CODE_STE_FACTURATION int [note: "nullable"]
+  CODE_FORMATION int
+  CODE_NATURE_ACTION_FORMATION int [note: "nullable"]
+  CODE_OBSERVATION_FACTURE int [note: "nullable"]
+  NOMENCL_TYPE_CONVENTION varchar [note: "nullable"]
+  CODE_CALENDRIER int
+  CODE_PERSONNEL_GESTIONNAIRE int [note: "nullable"]
+  NOM_GROUPE varchar
+  IS_FORMATION_LONGUE int
+  IS_MODULAIRE int
+  IS_APPRENTISSAGE int
+  IS_ALTERNANCE int
+  IS_SCOLAIRE int
+  IS_FC int
+  IS_SALLE_EXTERIEURE int
+  IS_BP int [note: "nullable"]
+  IS_PLAN_COMPLEXE int
+  ABREGE_GROUPE varchar [note: "nullable"]
+  ETENDU_GROUPE varchar [note: "nullable"]
+  NB_APPRENANT int
+  NUM_ORDRE float [note: "nullable"]
+  ETAT_FACTURE int [note: "nullable"]
+  DUREE_HEURES float [note: "nullable"]
+  DUREE_JOURS float [note: "nullable"]
+  VERROU_UTILISATEUR int [note: "nullable"]
+  PRIX_VENTE float [note: "nullable"]
+  UNITE_FACTURATION int [note: "nullable"]
+  ENSEMBLE_FINANCE int [note: "nullable"]
+  TYPE_SOUS_TRAITE int [note: "nullable"]
+  CODE_COMPTE int [note: "nullable"]
+  CODE_COMPTE_SERVICE int [note: "nullable"]
+  CODE_COMPTE_ANALYTIQUE int [note: "nullable"]
+  CODE_SITE_FORMATION int [note: "nullable"]
+  SECTION_CONV_IDF varchar [note: "nullable"]
+  COUT_FORMATION float [note: "nullable"]
+  NUMERO_ANNEE int [note: "nullable"]
+  NUM_ORDRE_EDT float [note: "nullable"]
+  CODE_GROUPE_SESSION_PREC int [note: "nullable"]
+  COEF_PROF float [note: "nullable"]
+  EFFECTIF_MINI int [note: "nullable"]
+  DATE_CREATION datetime [note: "nullable"]
+  DATE_MODIFICATION datetime [note: "nullable"]
+  NOM_ACTION_FORMATION varchar [note: "nullable"]
+  NUM_MARCHE varchar [note: "nullable"]
+  CODE_APPRENANT_DELEGUE int [note: "nullable"]
+  CODE_APPRENANT_SUPPLEANT int [note: "nullable"]
+}
+
+Table GROUPE_EDT {
+  CODE_GROUPE_EDT int
+  NOM_GROUPE_EDT varchar
+  NB_APPRENANT int [note: "nullable"]
+  ABREGE_GROUPE_EDT varchar [note: "nullable"]
+  IS_ADMIN int
+  IS_FORMATION_LONGUE int
+  IS_AFFICHE int
+  DATE_DEB datetime [note: "nullable"]
+  DATE_FIN datetime [note: "nullable"]
+}
+
+Table GROUPE_EXCLU {
+  CODE_GROUPE_EDT_EXCLU int
+  CODE_GROUPE_EDT int
+  NB_EXCLUSION int
+}
+
+Table GROUPE_PLANNING_DE {
+  CODE_GROUPE int
+  CODE_GROUPE_EDT int
+  NIVEAU int
+  IS_PRIORITAIRE int
+  CODE_CALENDRIER int
+  IS_A_LA_CARTE int
+  LIBELLE_WEB varchar [note: "nullable"]
+  IS_REPARTITION_AUTO int
+}
+
+Table GROUPE_SUIT_SEANCE {
+  CODE_GROUPE_EDT int
+  CODE_SEANCE int
+}
+
+Table HISTO_FORM_ENSEIGNE_SEANCE {
+  CODE_HISTO_FORM_ENSEIGNE_SEANCE int
+  CODE_CONTRAT_MISSION_DETAIL int [note: "nullable"]
+  CODE_UTILISATEUR int
+  CODE_PERSONNEL int [note: "nullable"]
+  CODE_SEANCE int
+  PRIX_HORAIRE float [note: "nullable"]
+  COEFFICIENT_CHARGE float [note: "nullable"]
+  CODE_MATIERE_FORMATEUR int [note: "nullable"]
+  TYPE_MOUVEMENT int [note: "nullable"]
+  TYPE_ACTION int
+  DATE_ACTION datetime
+  PROVENANCE_ACTION int [note: "nullable"]
+}
+
+Table HISTO_GROUPE_SUIT_SEANCE {
+  CODE_HISTO_GROUPE_SUIT_SEANCE int
+  CODE_UTILISATEUR int
+  CODE_GROUPE_EDT int [note: "nullable"]
+  CODE_SEANCE int
+  TYPE_ACTION int
+  DATE_ACTION datetime
+  PROVENANCE_ACTION int [note: "nullable"]
+}
+
+Table MATIERE {
+  CODE_MATIERE int
+  CODE_TYPE_MATIERE int
+  CODE_TYPE_HEURE int
+  NOM_MATIERE varchar
+  IS_ACTION int
+  IS_DANS_NOTE int
+  IS_DANS_WCP int
+  IS_DANS_CCF int
+  IS_DANS_RECRUTEMENT int
+  IS_VISITE int
+  IS_BP int
+  IS_AGREMENT int
+  IS_EXCLURE_AF int
+  ABREGE_MATIERE varchar [note: "nullable"]
+  NUM_ORDRE float [note: "nullable"]
+  COULEUR int [note: "nullable"]
+  REPARTITION_CENTRE_COUT int [note: "nullable"]
+  PLUS_UTILISE int [note: "nullable"]
+  COEF_PREPA float [note: "nullable"]
+  CODE_COMPTE int [note: "nullable"]
+  CODE_COMPTE_ANALYTIQUE int [note: "nullable"]
+  CODE_COMPTE_SERVICE int [note: "nullable"]
+  CATEGORIE_TPS_TRAVAIL int [note: "nullable"]
+}
+
+Table NIVEAU {
+  NOMENCL_NIVEAU int
+  NOM_NIVEAU varchar
+  NOMENCL_OBJECTIF_GENERAL_BPF varchar
+  NOMENCL_NIVEAU_BPF varchar [note: "nullable"]
+}
+
+Table TAUX_INTERVENTION {
+  CODE_TAUX_INTERVENTION int
+  CODE_BAREME_INTERVENTION int
+  CODE_TYPE_MISSION int
+  PRIX float
+  COEFFICIENT_CHARGE float
+}
+
+Table TYPE_COURS {
+  CODE_TYPE_COURS int
+  NOM_TYPE_COURS varchar
+  NUM_ORDRE float [note: "nullable"]
+  PLUS_UTILISE int [note: "nullable"]
+  ABREGE_TYPE_COURS varchar [note: "nullable"]
+}
+
+Table TYPE_MATIERE {
+  CODE_TYPE_MATIERE int
+  NOM_TYPE_MATIERE varchar
+  IS_ACTION int
+  ABREGE_TYPE_MATIERE varchar [note: "nullable"]
+  COULEUR int [note: "nullable"]
+  PLUS_UTILISE int [note: "nullable"]
+  IS_AGREMENT int
+}
+
+Ref: CONTRAT_MISSION_DETAIL.CODE_CONTRAT_MISSION > CONTRAT_MISSION.CODE_CONTRAT_MISSION
+Ref: EXTRACTION_SEANCE.CODE_CMD_EXTRAIT > CONTRAT_MISSION_DETAIL.CODE_CONTRAT_MISSION_DETAIL
+Ref: FORM_ENSEIGNE_SEANCE.CODE_CONTRAT_MISSION_DETAIL > CONTRAT_MISSION_DETAIL.CODE_CONTRAT_MISSION_DETAIL
+Ref: HISTO_FORM_ENSEIGNE_SEANCE.CODE_CONTRAT_MISSION_DETAIL > CONTRAT_MISSION_DETAIL.CODE_CONTRAT_MISSION_DETAIL
+Ref: EXTRACTION_SEANCE.CODE_FES_EXTRAIT > FORM_ENSEIGNE_SEANCE.CODE_FORM_ENSEIGNE_SEANCE
+Ref: GROUPE.CODE_GROUPE_SESSION_PREC > GROUPE.CODE_GROUPE
+Ref: GROUPE_PLANNING_DE.CODE_GROUPE > GROUPE.CODE_GROUPE
+Ref: CONTRAT_MISSION_DETAIL.CODE_GROUPE > GROUPE.CODE_GROUPE
+Ref: COURS.CODE_GROUPE_EDT > GROUPE_EDT.CODE_GROUPE_EDT
+Ref: GROUPE_EXCLU.CODE_GROUPE_EDT > GROUPE_EDT.CODE_GROUPE_EDT
+Ref: GROUPE_EXCLU.CODE_GROUPE_EDT_EXCLU > GROUPE_EDT.CODE_GROUPE_EDT
+Ref: GROUPE_PLANNING_DE.CODE_GROUPE_EDT > GROUPE_EDT.CODE_GROUPE_EDT
+Ref: GROUPE_SUIT_SEANCE.CODE_GROUPE_EDT > GROUPE_EDT.CODE_GROUPE_EDT
+Ref: HISTO_GROUPE_SUIT_SEANCE.CODE_GROUPE_EDT > GROUPE_EDT.CODE_GROUPE_EDT
+Ref: COURS.CODE_MATIERE > MATIERE.CODE_MATIERE
+Ref: HISTO_FORM_ENSEIGNE_SEANCE.CODE_MATIERE_FORMATEUR > MATIERE.CODE_MATIERE
+Ref: FORM_ENSEIGNE_SEANCE.CODE_MATIERE_FORMATEUR > MATIERE.CODE_MATIERE
+Ref: CONTRAT_MISSION_DETAIL.CODE_MATIERE > MATIERE.CODE_MATIERE
+Ref: EXTRACTION_SEANCE.CODE_MATIERE_EXTRAIT > MATIERE.CODE_MATIERE
+Ref: CONTRAT_MISSION_DETAIL.NOMENCL_NIVEAU > NIVEAU.NOMENCL_NIVEAU
+Ref: CONTRAT_MISSION_DETAIL.CODE_TAUX_INTERVENTION > TAUX_INTERVENTION.CODE_TAUX_INTERVENTION
+Ref: CONTRAT_MISSION_DETAIL.CODE_TYPE_COURS > TYPE_COURS.CODE_TYPE_COURS
+Ref: GROUPE.CODE_TYPE_COURS > TYPE_COURS.CODE_TYPE_COURS
+Ref: COURS.CODE_TYPE_COURS > TYPE_COURS.CODE_TYPE_COURS
+Ref: CONTRAT_MISSION_DETAIL.CODE_TYPE_MATIERE > TYPE_MATIERE.CODE_TYPE_MATIERE
+Ref: MATIERE.CODE_TYPE_MATIERE > TYPE_MATIERE.CODE_TYPE_MATIERE

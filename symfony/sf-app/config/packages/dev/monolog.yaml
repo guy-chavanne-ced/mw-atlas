@@ -1,0 +1,8 @@
+monolog:
+  channels: ['doctrine_sql']
+  handlers:
+    doctrine_sql:
+      type: stream
+      path: '%kernel.logs_dir%/doctrine.log'
+      level: debug
+      channels: ['doctrine']

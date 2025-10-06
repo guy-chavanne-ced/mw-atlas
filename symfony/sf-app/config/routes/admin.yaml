@@ -1,0 +1,5 @@
+admin:
+    resource: '../../src/Controller/Admin/'
+    type: attribute
+    prefix: /admin
+    trailing_slash_on_root: false

@@ -1,0 +1,41 @@
+NiceAdmin*
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Diagnostic reports (https://nodejs.org/api/report.html)
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+json/
+
+DockerDesktopWSL/
+
+
+# Optional npm cache directory
+.npm
+wx
+# Gatsby files
+.cache/
+# Comment in the public line in if your project uses Gatsby and *not* Next.js
+# https://nextjs.org/blog/next-9-1#public-directory-support
+# public
+
+
+
+###> symfony/framework-bundle ###
+symfony/sf-app/var
+symfony/sf-app/vendor
+symfony/sf-app/public/files
+
+.idea/
+devcontainers*/
+vscode*
+wsdl*
+grh/
+
+
+.env*

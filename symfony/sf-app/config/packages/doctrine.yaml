@@ -1,0 +1,98 @@
+doctrine:
+  dbal:
+    default_connection: default
+    connections:
+      default:
+        driver: 'pdo_mysql'
+        host: '%env(AZURE_MYSQL_HOST)%'
+        port: '%env(AZURE_MYSQL_PORT)%'
+        dbname: '%env(AZURE_MYSQL_DBNAME)%'
+        user: '%env(AZURE_MYSQL_USERNAME)%'
+        password: '%env(AZURE_MYSQL_PASSWORD)%'
+        charset: '%env(AZURE_MYSQL_DB_CHARSET)%'
+        server_version: '%env(AZURE_MYSQL_DB_SERVER_VERSION)%'
+      sql_server:
+        driver: 'pdo_sqlsrv'
+        #server_version: '2017'  # Version de votre serveur SQL Server
+        host: '%env(IGOR_BDD_HOST)%'
+        port: '1433'
+        dbname: '%env(IGOR_BDD_NAME)%'
+        user: '%env(IGOR_BDD_USER)%'
+        password: '%env(IGOR_BDD_PASS)%'
+        options:
+          Encrypt: 1
+          TrustServerCertificate: 1
+
+  orm:
+    auto_generate_proxy_classes: true
+    default_entity_manager: default
+    entity_managers:
+      default:
+        connection: default
+        auto_mapping: true
+        naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+        mappings:
+          App:
+            type: attribute
+            is_bundle: false
+            dir: '%kernel.project_dir%/src/Entity'
+            prefix: 'App\Entity'
+            alias: App
+
+      sql_server:
+        connection: sql_server
+
+
+when@test:
+  doctrine:
+    dbal:
+      # "TEST_TOKEN" is typically set by ParaTest
+      dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+
+when@rec:
+  doctrine:
+    dbal:
+      # Options for SSL connection
+      options:
+        !php/const PDO::MYSQL_ATTR_SSL_CA: '%kernel.project_dir%/config/ssl/server-cert.pem'
+    orm:
+      auto_generate_proxy_classes: false
+      proxy_dir: '%kernel.build_dir%/doctrine/orm/Proxies'
+      query_cache_driver:
+        type: pool
+        pool: doctrine.system_cache_pool
+      result_cache_driver:
+        type: pool
+        pool: doctrine.result_cache_pool
+
+  framework:
+    cache:
+      pools:
+        doctrine.result_cache_pool:
+          adapter: cache.app
+        doctrine.system_cache_pool:
+          adapter: cache.system
+
+when@prod:
+  doctrine:
+    dbal:
+      # Options for SSL connection
+      options:
+        !php/const PDO::MYSQL_ATTR_SSL_CA: '%kernel.project_dir%/config/ssl/server-cert.pem'
+    orm:
+      auto_generate_proxy_classes: false
+      proxy_dir: '%kernel.build_dir%/doctrine/orm/Proxies'
+      query_cache_driver:
+        type: pool
+        pool: doctrine.system_cache_pool
+      result_cache_driver:
+        type: pool
+        pool: doctrine.result_cache_pool
+
+  framework:
+    cache:
+      pools:
+        doctrine.result_cache_pool:
+          adapter: cache.app
+        doctrine.system_cache_pool:
+          adapter: cache.system

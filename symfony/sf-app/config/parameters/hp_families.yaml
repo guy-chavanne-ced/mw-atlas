@@ -1,0 +1,24 @@
+parameters:
+  hp_families:
+    mapped_family:
+      ['ECOLE', 'MARQUE', 'VILLE', 'CONTRAT [ECOLE]']
+    family_use:
+      Classroom:
+        ['VILLE', 'ETAGE', 'ECOLE', 'STATUT BD IGOR']
+      ClassroomCategory:
+        ['VILLE', 'ETAGE', 'ECOLE']
+      Promotion:
+        ['MARQUE', 'ECOLE', 'VILLE', 'ANNEE SCOLAIRE', 'STATUT AP IGOR', 'STATUT BD IGOR', 'IGOR - AP PARTAGEE']
+      Student:
+        ['MARQUE', 'ECOLE', 'ANNEE SCOLAIRE']
+      Td:
+        ['MARQUE', 'ECOLE', 'VILLE', 'ANNEE SCOLAIRE', 'STATUT AP IGOR', 'STATUT BD IGOR', 'IGOR - AP PARTAGEE']
+      Teacher:
+        ['MARQUE', 'ECOLE', 'VILLE', 'ETABLISSEMENT COMPTABLE', 'CONTRAT',
+         'CONTRAT [TYPE]', 'CONTRAT [ECOLE]', 'CONTRAT [ETAT]', 'DESYNCHRO [MWTOHYP]', 'STATUT BD IGOR']
+      Company:
+        []
+      Tutor:
+        []
+      Apprenticeship:
+        []

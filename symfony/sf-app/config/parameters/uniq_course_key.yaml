@@ -1,0 +1,16 @@
+parameters:
+  codesSizes:
+    'AP': 7
+    'CG': 13
+    'M': 6
+    'E': 7
+    'CP': 7
+    'CF': 7
+    'S': 4
+    'NBS': 2
+    'T': 5
+    'CM': 6
+    #    'CA': 7
+    #    'DD': 12
+    #    'DF': 12
+    #    'DD': 8

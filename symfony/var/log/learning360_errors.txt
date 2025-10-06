@@ -1,0 +1,47 @@
+[2025-07-21 15:32:45] API Error 400 for PUT users/650e7af61c55b8a38e801a01: {"error":"user_not_found"}
+Context: {
+    "userId": "650e7af61c55b8a38e801a01",
+    "payload": [
+        {
+            "customField": "64e706e02cce011a8d9f70ad",
+            "value": "TODO"
+        },
+        {
+            "customField": "64e706df6cfa3faf9e293458",
+            "value": "Homme"
+        },
+        {
+            "customField": "64e706df38b2ee54dc2a04b7",
+            "value": "None"
+        },
+        {
+            "customField": "64e706df24f6e3eba3680e24",
+            "value": "None"
+        },
+        {
+            "customField": "64e706e016e8ddd840ba1734",
+            "value": "TODO"
+        },
+        {
+            "customField": "64e706e0b05d10ddad28b111",
+            "value": "TODO"
+        },
+        {
+            "customField": "64e706dfc1b798d2fb95da7d",
+            "value": "Apprenant"
+        },
+        {
+            "customField": "64e706e0759209c1b0631a32",
+            "value": "Non"
+        },
+        {
+            "customField": "64e706dff6df68ee320d1a99",
+            "value": "TODO"
+        },
+        {
+            "customField": "64e706e038078dd8fc695fdc",
+            "value": "TODO"
+        }
+    ]
+}
+

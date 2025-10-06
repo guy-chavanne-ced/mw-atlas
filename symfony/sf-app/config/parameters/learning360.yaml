@@ -1,0 +1,18 @@
+parameters:
+  learning360.root: '64101f52bc34cab62428f803'
+  learning360.rootTeacher: '64e6e5796efe927315e3ca2f'
+  learning360.baseUrl: 'https://reseau-cd.staging.360learning-dev.com/api/v1/'
+  learning360.connection: '?apiKey=b08b1480ce734ceaa6a81fd8655276ba&company=64101f52bc34cab62428f801'
+  learning360.customsFields:
+    Campus: '64e706e02cce011a8d9f70ad'
+    Civility: '64e706df6cfa3faf9e293458'
+    Curses: '64e706df38b2ee54dc2a04b7'
+    Cycle: '64e706df24f6e3eba3680e24'
+    Debut_PF: '64e706e016e8ddd840ba1734'
+    Fin_PF: '64e706e0b05d10ddad28b111'
+    Function: '64e706dfc1b798d2fb95da7d'
+    Handicap: '64e706e0759209c1b0631a32'
+    Inscription: '64e706dff6df68ee320d1a99'
+    Marque: '64e706e038078dd8fc695fdc'
+    Debut_Contract: '64e706e1b7d970ce64715af1'
+    Fin_Contract: '64e706e1c0b9b54348b16ec9'

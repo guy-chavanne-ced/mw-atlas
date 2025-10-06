@@ -1,0 +1,8 @@
+csv:
+  training_catalog:
+    unknown_prepared_diploma: 'Diplôme non existant'
+social_security_number:
+  empty: 'Le numéro de sécurité social ne peut pas être vide'
+  does_not_contain_15_characters: 'Le numéro de sécurité sociale doit contenir 15 caractères exactement'
+  nir_number_with_letters_ab: 'le NIR à 13 chiffres ne peut contenir les lettres A et B simultanément'
+  invalid: 'Le numéro de sécurité social "{{ value }}" est invalide. Il doit comporter 15 caractères exactement.'

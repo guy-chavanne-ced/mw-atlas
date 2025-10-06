@@ -1,0 +1,43 @@
+monolog_db:
+  context_type_key_mandatory: 'La clé type du contexte est obligatoire'
+  not_error_log_domain_enum_instance: 'La clé type du contexte doit être une instance de ErrorLogDomainEnum'
+  not_extra_serializer_instance: 'La clé extra du contexte doit être une instance de ExtraSerializer'
+course_update_handler:
+    updated_course: 'Cours {courseId} mis à jour'
+    no_contract_line_found: 'Aucune ligne de contrat trouvé pour le cours {courseId}'
+    multiple_contract_line_found: 'Plusieurs lignes de contrats trouvées pour le cours {courseId} avec les lignes de contrats suivants : {contractLineIds}'
+hp:
+  teams_api:
+    bad_request: 'Mauvaise requête, hp uid = {hpUid}'
+    link_to_register: '{courseNumber} cours trouvés sur la période {startAt} - {stopAt}'
+    total_link_registered: '{successRegisterNumber} liens ont été enregistrés avec succès sur un total de {courseNumber} cours.'
+payment:
+  teacher:
+    error:
+      social_security_number_invalid: 'Numéro de sécurité sociale invalide'
+  item:
+    error:
+      type:
+        pronote_campus: 'Correction à faire dans PRONOTE CAMPUS'
+        ypareo: 'Correction à faire dans YPAREO'
+      course:
+        with_many_contracts: 'Séances de cours avec au moins 2 contrats actifs'
+        with_many_groups: 'Séances de cours avec au moins 2 groupes'
+        with_many_teachers: 'Séances de cours avec au moins 2 intervenants'
+        without_contract: 'Séances de cours sans contrat'
+        without_group: 'Séances de cours sans groupe'
+        without_activity: "Séances de cours sans type d'activité renseigné"
+        without_teacher: 'Séances de cours sans intervenant'
+      complementary_activity:
+        without_group: 'Activité complémentaire sans groupe'
+        with_group_and_invalid_contract: 'Activité complémentaire avec groupe et contrat incompatible'
+    type:
+      complementary_activity: 'Activité complémentaire'
+      planified_activity: 'Planifié'
+    status:
+      transmit_to_payroll: 'Transmettre en paie'
+      do_not_transmit_to_payroll: 'Ne pas transmettre en paie'
+  export:
+    status:
+      in_qualifying_process: 'En cours de qualification'
+      waiting_for_processing_by_payroll: 'En attente de traitement par la paie'

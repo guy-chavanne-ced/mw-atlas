@@ -1,0 +1,3 @@
+parameters:
+  coordinators.courseType:
+    ['EVE', 'STAG', 'SURV', 'TICE']
